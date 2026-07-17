@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael R. Smith — Data Entry Portfolio</title>
+<meta name="description" content="Data Entry Specialist portfolio — spreadsheet mastery, data cleaning, before-and-after examples, and case studies by Michael R. Smith.">
+<style>
+  :root {
+    --bg: #0d1117;
+    --card-bg: #161b22;
+    --accent: #00d4ff;
+    --accent-dim: #00d4ff33;
+    --green: #238636;
+    --green-text: #3fb950;
+    --red: #da3633;
+    --amber: #d29922;
+    --purple: #8b5cf6;
+    --purple-dim: #8b5cf633;
+    --text: #c9d1d9;
+    --heading: #e6edf3;
+    --border: #30363d;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 0%, #00d4ff08 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, #8b5cf608 0%, transparent 40%),
+      repeating-linear-gradient(0deg, #ffffff03 0px, #ffffff03 1px, transparent 1px, transparent 2px);
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  section { padding: 96px 24px; max-width: 1100px; margin: 0 auto; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .eyebrow::before { content: "// "; color: var(--text); opacity: 0.5; }
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    color: var(--heading);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    color: var(--text);
+    opacity: 0.75;
+    max-width: 640px;
+    margin-bottom: 48px;
+    font-size: 1.05rem;
+  }
+
+  /* NAV */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-wrap {
+    max-width: 1100px; margin: 0 auto;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .logo {
+    font-family: var(--mono); font-weight: 700;
+    color: var(--heading); font-size: 1.05rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo::before {
+    content: "";
+    display: inline-block; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 8px 2px var(--accent-dim);
+  }
+  nav ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+  nav a {
+    color: var(--text); font-size: 0.92rem;
+    font-family: var(--mono); padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover, nav a.active { color: var(--accent); border-color: var(--accent); }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--heading); border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  @media (max-width: 640px) {
+    .hamburger { display: flex; }
+    nav ul {
+      display: none; position: fixed; top: 57px; left: 0;
+      width: 100%; background: rgba(13,17,23,0.98);
+      flex-direction: column; align-items: center;
+      padding: 24px 0; gap: 20px;
+      border-bottom: 1px solid var(--border); z-index: 99;
+    }
+    nav ul.open { display: flex; }
+  }
+
+  /* HERO */
+  .hero { padding-top: 120px; padding-bottom: 96px; }
+  .hero .eyebrow { margin-bottom: 20px; }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    color: var(--heading); font-weight: 800;
+    letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero .role-line {
+    font-family: var(--mono);
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--text); margin-bottom: 8px;
+  }
+  .hero .role-line .sep { color: var(--border); margin: 0 8px; }
+  .hero .tagline { font-size: 1.15rem; color: var(--text); opacity: 0.85; margin-bottom: 36px; }
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  .btn {
+    font-family: var(--mono); font-size: 0.95rem;
+    padding: 13px 26px; border-radius: 6px;
+    border: 1px solid var(--border); cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: var(--accent); color: #041016; border-color: var(--accent); font-weight: 700; }
+  .btn-primary:hover { box-shadow: 0 0 0 3px var(--accent-dim), 0 0 18px var(--accent-dim); transform: translateY(-2px); }
+  .btn-secondary { background: transparent; color: var(--heading); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .badge-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .stat-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 0.85rem;
+    padding: 8px 14px; border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text);
+  }
+  .stat-badge .num { color: var(--accent); font-weight: 700; font-size: 1rem; }
+
+  /* CARDS */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 28px;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-dim), 0 0 24px -8px var(--accent-dim);
+    transform: translateY(-3px);
+  }
+
+  /* GRIDS */
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+  @media (max-width: 900px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ABOUT CARDS */
+  .about-card .icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+  .about-card h3 { color: var(--heading); font-size: 1.15rem; margin-bottom: 10px; }
+  .about-card p { font-size: 0.95rem; opacity: 0.85; }
+
+  /* PROJECT CARDS */
+  .project-card { display: flex; flex-direction: column; }
+  .project-card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .project-card h3 { color: var(--heading); font-size: 1.15rem; margin-bottom: 4px; }
+  .project-card .subtitle {
+    font-family: var(--mono); font-size: 0.8rem;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .project-card p { font-size: 0.9rem; opacity: 0.85; margin-bottom: 14px; }
+  .feature-list { list-style: none; margin-bottom: 14px; display: flex; flex-direction: column; gap: 5px; }
+  .feature-list li { font-size: 0.87rem; opacity: 0.85; padding-left: 16px; position: relative; }
+  .feature-list li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+  .highlight-badge {
+    display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+    padding: 5px 10px; border-radius: 6px;
+    background: #00d4ff14; color: var(--accent);
+    border: 1px solid #00d4ff40; margin-bottom: 14px; align-self: flex-start;
+  }
+  .highlight-badge.green { background: #23863614; color: var(--green-text); border-color: #23863640; }
+  .highlight-badge.amber { background: #d2992214; color: var(--amber); border-color: #d2992240; }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; margin-top: auto; }
+  .pill { font-family: var(--mono); font-size: 0.73rem; padding: 3px 9px; border: 1px solid var(--border); border-radius: 20px; color: var(--text); opacity: 0.9; }
+  .card-links { display: flex; gap: 10px; flex-wrap: wrap; align-self: flex-start; }
+  .card-gh-link {
+    font-family: var(--mono); font-size: 0.83rem;
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); padding: 7px 13px;
+    border-radius: 6px; color: var(--heading);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .card-gh-link:hover { border-color: var(--accent); color: var(--accent); }
+  .card-live-link {
+    font-family: var(--mono); font-size: 0.83rem;
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--green); padding: 7px 13px;
+    border-radius: 6px; color: var(--green-text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card-live-link:hover { box-shadow: 0 0 12px #23863644; }
+
+  /* BEFORE / AFTER TABLES */
+  .ba-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media (max-width: 700px) { .ba-wrap { grid-template-columns: 1fr; } }
+  .ba-label {
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.06em; margin-bottom: 8px;
+    padding: 4px 10px; border-radius: 4px; display: inline-block;
+  }
+  .ba-label.before { background: #da363320; color: #ff7b7b; border: 1px solid #da363340; }
+  .ba-label.after { background: #23863620; color: var(--green-text); border: 1px solid #23863640; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: var(--mono); }
+  .data-table th { background: #21262d; color: var(--accent); padding: 7px 10px; text-align: left; border: 1px solid var(--border); font-size: 0.72rem; letter-spacing: 0.04em; }
+  .data-table td { padding: 6px 10px; border: 1px solid #21262d; color: var(--text); }
+  .data-table tr:nth-child(even) td { background: #0d1117; }
+  .data-table tr.bad td { color: #ff7b7b; opacity: 0.85; }
+  .data-table tr.ok td { color: var(--green-text); }
+  .data-table tr.warn td { color: var(--amber); }
+
+  /* CASE STUDY */
+  .case-study-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; }
+  .cs-step {
+    padding: 20px 24px; border: 1px solid var(--border);
+    position: relative;
+  }
+  .cs-step:not(:last-child) { border-right: none; }
+  .cs-step:first-child { border-radius: 10px 0 0 10px; }
+  .cs-step:last-child { border-radius: 0 10px 10px 0; border-right: 1px solid var(--border); }
+  @media (max-width: 700px) {
+    .case-study-grid { grid-template-columns: 1fr; }
+    .cs-step:not(:last-child) { border-right: 1px solid var(--border); border-bottom: none; }
+    .cs-step:first-child { border-radius: 10px 10px 0 0; }
+    .cs-step:last-child { border-radius: 0 0 10px 10px; }
+  }
+  .cs-step .cs-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 8px; }
+  .cs-step h4 { color: var(--heading); font-size: 0.95rem; margin-bottom: 8px; }
+  .cs-step p { font-size: 0.85rem; opacity: 0.8; line-height: 1.6; }
+  .cs-result-num { font-size: 1.6rem; font-weight: 800; color: var(--green-text); display: block; margin-bottom: 4px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 700px) { .skills-grid { grid-template-columns: 1fr; } }
+  .skills-col h3 { color: var(--heading); font-size: 1.05rem; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .skills-col h3::before { content: ">"; color: var(--accent); font-family: var(--mono); }
+  .skills-pills { display: flex; flex-wrap: wrap; gap: 9px; }
+  .skill-pill {
+    font-family: var(--mono); font-size: 0.83rem;
+    padding: 7px 14px; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: 20px; color: var(--text);
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .skill-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* TYPING CERT */
+  .typing-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 32px; text-align: center;
+  }
+  .typing-num { font-size: 3.5rem; font-weight: 800; color: var(--accent); display: block; line-height: 1; }
+  .typing-sub { font-family: var(--mono); font-size: 0.85rem; color: var(--text); opacity: 0.7; margin-top: 8px; }
+  .typing-acc { font-size: 2rem; font-weight: 700; color: var(--green-text); margin-top: 16px; display: block; }
+
+  /* DIVIDER */
+  .section-divider { border: none; border-top: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+
+  /* CONTACT */
+  .contact-section { text-align: center; }
+  .contact-section .section-sub { margin-left: auto; margin-right: auto; }
+  .contact-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-family: var(--mono); font-size: 0.82rem; opacity: 0.6; }
+
+  /* LIVE DOT */
+  .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green-text); box-shadow: 0 0 6px var(--green-text); animation: blink 2s infinite; }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 480px) {
+    section { padding: 64px 16px; }
+    .hero { padding-top: 100px; padding-bottom: 64px; }
+    .cta-row { flex-direction: column; }
+    .btn { width: 100%; max-width: 280px; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">M. Smith <span style="color:var(--text);opacity:0.5;font-weight:400;">/data-entry</span></div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#samples" class="nav-link">Samples</a></li>
+        <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="https://github.com/MSMITH71910" class="nav-link" style="color:var(--accent);font-weight:600;">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="eyebrow">01 — hero</span>
+  <h1>Michael R. <span>Smith</span></h1>
+  <div class="role-line">Data Entry Specialist <span class="sep">|</span> Spreadsheet Expert <span class="sep">|</span> Data Cleaner</div>
+  <p class="tagline">Turning messy, unreliable data into clean, accurate, and actionable records.</p>
+  <div class="cta-row">
+    <a href="#samples" class="btn btn-primary">View My Work</a>
+    <a href="mailto:msmith@smithdevlabs.com" class="btn btn-secondary">Hire Me</a>
+  </div>
+  <div class="badge-row">
+    <div class="stat-badge"><span class="num">70+</span> WPM Typing Speed</div>
+    <div class="stat-badge"><span class="num">99.9%</span> Accuracy Rate</div>
+    <div class="stat-badge"><span class="num">10k+</span> Records Processed</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <span class="eyebrow">02 — about</span>
+  <h2>Three Core Strengths</h2>
+  <p class="section-sub">Every dataset I touch leaves cleaner, faster, and more reliable than I found it.</p>
+  <div class="grid-3">
+    <div class="card about-card">
+      <span class="icon">⚡</span>
+      <h3>Speed &amp; Accuracy</h3>
+      <p>70+ WPM with 99.9% accuracy. Fast isn't useful without precision — I deliver both. Every record is verified before submission.</p>
+    </div>
+    <div class="card about-card">
+      <span class="icon">📊</span>
+      <h3>Spreadsheet Mastery</h3>
+      <p>Advanced Excel and Google Sheets — VLOOKUP, INDEX/MATCH, pivot tables, conditional formatting, data validation, and dashboard creation.</p>
+    </div>
+    <div class="card about-card">
+      <span class="icon">🧹</span>
+      <h3>Data Cleaning &amp; Formatting</h3>
+      <p>Raw, unstructured, inconsistent data is my specialty. I standardize formats, remove duplicates, fix errors, and produce publication-ready outputs.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROJECT SAMPLES -->
+<section id="samples" class="reveal">
+  <span class="eyebrow">03 — project samples</span>
+  <h2>Work Samples</h2>
+  <p class="section-sub">Real examples of data entry, cleaning, conversion, and spreadsheet work — with before-and-after comparisons.</p>
+
+  <!-- SAMPLE 1: BEFORE / AFTER -->
+  <div class="card" style="margin-bottom:24px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <span style="font-size:1.6rem;">🧹</span>
+      <div>
+        <h3 style="color:var(--heading);font-size:1.1rem;margin-bottom:2px;">Customer Database Clean-Up</h3>
+        <div style="font-family:var(--mono);font-size:0.78rem;color:var(--accent);">Before &amp; After · 250 Records · Excel</div>
+      </div>
+      <span class="highlight-badge" style="margin-left:auto;margin-bottom:0;">Data Cleaning · Deduplication</span>
+    </div>
+    <p style="font-size:0.88rem;opacity:0.8;margin-bottom:16px;">
+      Received a raw customer export from a CRM with inconsistent name casing, mixed phone formats, duplicate entries, and missing state fields. Cleaned all 250 records using Excel formulas and manual verification.
+    </p>
+    <div class="ba-wrap">
+      <div>
+        <span class="ba-label before">BEFORE — Raw Export</span>
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>State</th></tr></thead>
+          <tbody>
+            <tr class="bad"><td>john smith</td><td>6105551234</td><td>JOHN@GMAIL.COM</td><td></td></tr>
+            <tr class="warn"><td>Maria Garcia</td><td>(610) 555-9876</td><td>mgarcia@yahoo.com</td><td>pa</td></tr>
+            <tr class="bad"><td>BOB JONES</td><td>610.555.0011</td><td>bobjones@gmail.com</td><td>Penn.</td></tr>
+            <tr class="bad"><td>john smith</td><td>6105551234</td><td>JOHN@GMAIL.COM</td><td></td></tr>
+            <tr class="warn"><td>sarah Williams</td><td>6105554422</td><td>s.williams@outlook</td><td>NJ</td></tr>
+          </tbody>
+        </table>
+        <div style="font-family:var(--mono);font-size:0.7rem;color:#ff7b7b;margin-top:8px;">⚠ Mixed casing · inconsistent phone format · duplicate row · missing state · invalid email</div>
+      </div>
+      <div>
+        <span class="ba-label after">AFTER — Cleaned Output</span>
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>State</th></tr></thead>
+          <tbody>
+            <tr class="ok"><td>John Smith</td><td>(610) 555-1234</td><td>john@gmail.com</td><td>PA</td></tr>
+            <tr class="ok"><td>Maria Garcia</td><td>(610) 555-9876</td><td>mgarcia@yahoo.com</td><td>PA</td></tr>
+            <tr class="ok"><td>Bob Jones</td><td>(610) 555-0011</td><td>bobjones@gmail.com</td><td>PA</td></tr>
+            <tr class="ok"><td>Sarah Williams</td><td>(610) 555-4422</td><td>s.williams@outlook.com</td><td>NJ</td></tr>
+          </tbody>
+        </table>
+        <div style="font-family:var(--mono);font-size:0.7rem;color:var(--green-text);margin-top:8px;">✓ Proper case · uniform phone format · duplicate removed · states normalized · email corrected</div>
+      </div>
+    </div>
+    <div class="tech-pills" style="margin-top:8px;margin-bottom:0;">
+      <span class="pill">Excel PROPER()</span><span class="pill">TRIM()</span><span class="pill">Remove Duplicates</span><span class="pill">Data Validation</span><span class="pill">Flash Fill</span>
+    </div>
+  </div>
+
+  <!-- SAMPLE 2: SPREADSHEET FORMULAS -->
+  <div class="card" style="margin-bottom:24px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <span style="font-size:1.6rem;">📊</span>
+      <div>
+        <h3 style="color:var(--heading);font-size:1.1rem;margin-bottom:2px;">Inventory Tracking Spreadsheet</h3>
+        <div style="font-family:var(--mono);font-size:0.78rem;color:var(--accent);">Excel · Formulas · Conditional Formatting · Pivot Table</div>
+      </div>
+      <span class="highlight-badge amber" style="margin-left:auto;margin-bottom:0;">Spreadsheet Build</span>
+    </div>
+    <p style="font-size:0.88rem;opacity:0.8;margin-bottom:16px;">
+      Built a multi-sheet inventory tracker from scratch for a small retailer. Auto-calculates reorder alerts, total value, and profit margin per SKU. Includes a pivot summary dashboard and color-coded stock level indicators.
+    </p>
+    <table class="data-table" style="margin-bottom:12px;">
+      <thead>
+        <tr>
+          <th>SKU</th><th>Product</th><th>Qty</th><th>Cost</th><th>Price</th><th>Margin</th><th>Stock Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="ok"><td>SKU-001</td><td>Widget A</td><td>142</td><td>$4.50</td><td>$12.99</td><td>=ROUND((C2-B2)/C2*100,1)% → <span style="color:var(--green-text);">65.4%</span></td><td style="color:var(--green-text);">● In Stock</td></tr>
+        <tr class="warn"><td>SKU-002</td><td>Widget B</td><td>8</td><td>$11.00</td><td>$29.99</td><td><span style="color:var(--green-text);">63.3%</span></td><td style="color:var(--amber);">⚠ Low Stock</td></tr>
+        <tr class="bad"><td>SKU-003</td><td>Widget C</td><td>0</td><td>$6.25</td><td>$17.49</td><td><span style="color:var(--green-text);">64.3%</span></td><td style="color:#ff7b7b;">✕ Out of Stock</td></tr>
+        <tr class="ok"><td>SKU-004</td><td>Widget D</td><td>390</td><td>$2.10</td><td>$6.99</td><td><span style="color:var(--green-text);">70.0%</span></td><td style="color:var(--green-text);">● In Stock</td></tr>
+      </tbody>
+    </table>
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text);opacity:0.65;margin-bottom:12px;">
+      Formulas used: ROUND(), IF(), COUNTIF(), SUMPRODUCT(), VLOOKUP() for category lookup, conditional formatting rules for stock status color-coding.
+    </div>
+    <div class="tech-pills" style="margin-bottom:0;">
+      <span class="pill">Excel VLOOKUP</span><span class="pill">IF / IFS</span><span class="pill">SUMPRODUCT</span><span class="pill">Pivot Tables</span><span class="pill">Conditional Formatting</span><span class="pill">Data Validation</span>
+    </div>
+  </div>
+
+  <!-- SAMPLE 3: DATA CONVERSION -->
+  <div class="card" style="margin-bottom:24px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <span style="font-size:1.6rem;">🔄</span>
+      <div>
+        <h3 style="color:var(--heading);font-size:1.1rem;margin-bottom:2px;">PDF-to-Excel Property Listings Conversion</h3>
+        <div style="font-family:var(--mono);font-size:0.78rem;color:var(--accent);">200 Records · PDF → Excel · Real Estate Data</div>
+      </div>
+      <span class="highlight-badge green" style="margin-left:auto;margin-bottom:0;">Data Conversion · 200 Records</span>
+    </div>
+    <p style="font-size:0.88rem;opacity:0.8;margin-bottom:16px;">
+      Manually transcribed and structured 200 real estate property listings from scanned PDF flyers into a searchable, sortable Excel workbook — standardizing all square footage, price, and address fields.
+    </p>
+    <div class="ba-wrap">
+      <div>
+        <span class="ba-label before">PDF INPUT — Unstructured</span>
+        <div style="background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:14px;font-size:0.78rem;line-height:1.8;color:var(--text);opacity:0.75;font-family:var(--mono);">
+          <div>123 Oak Street, Springfield PA 19064</div>
+          <div>3BR / 2BA — approx. 1,450 sq ft</div>
+          <div>Asking: $325,000 — Listed 04/12/2025</div>
+          <div style="margin-top:8px;">45 Elm Ave Unit 3B, Media PA 19063</div>
+          <div>2 bed, 1 bath — 900sf</div>
+          <div>$189,500 list price (April 2025)</div>
+          <div style="margin-top:8px;">7 Maple Dr, Havertown 19083, PA</div>
+          <div>4 bedroom 2.5 bath — 2,100 sqft</div>
+          <div>Price: $512,000 — 04-20-2025</div>
+        </div>
+      </div>
+      <div>
+        <span class="ba-label after">EXCEL OUTPUT — Structured</span>
+        <table class="data-table">
+          <thead><tr><th>Address</th><th>City</th><th>State</th><th>ZIP</th><th>Bed</th><th>Bath</th><th>SqFt</th><th>Price</th><th>Listed</th></tr></thead>
+          <tbody>
+            <tr class="ok"><td>123 Oak St</td><td>Springfield</td><td>PA</td><td>19064</td><td>3</td><td>2</td><td>1450</td><td>$325,000</td><td>2025-04-12</td></tr>
+            <tr class="ok"><td>45 Elm Ave #3B</td><td>Media</td><td>PA</td><td>19063</td><td>2</td><td>1</td><td>900</td><td>$189,500</td><td>2025-04-01</td></tr>
+            <tr class="ok"><td>7 Maple Dr</td><td>Havertown</td><td>PA</td><td>19083</td><td>4</td><td>2.5</td><td>2100</td><td>$512,000</td><td>2025-04-20</td></tr>
+          </tbody>
+        </table>
+        <div style="font-family:var(--mono);font-size:0.7rem;color:var(--green-text);margin-top:8px;">✓ Normalized addresses · unified date format (ISO 8601) · numeric SqFt · split city/state/ZIP</div>
+      </div>
+    </div>
+    <div class="tech-pills" style="margin-top:8px;margin-bottom:0;">
+      <span class="pill">Adobe Acrobat</span><span class="pill">Excel</span><span class="pill">Text-to-Columns</span><span class="pill">Data Validation</span><span class="pill">ISO Date Format</span>
+    </div>
+  </div>
+
+  <!-- SAMPLE 4: DATA ANALYST CROSSOVER -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <span style="font-size:1.6rem;">🔬</span>
+      <div>
+        <h3 style="color:var(--heading);font-size:1.1rem;margin-bottom:2px;">Concrete Mix Comparison — Data Analysis Capstone</h3>
+        <div style="font-family:var(--mono);font-size:0.78rem;color:var(--accent);">Excel · Pivot Tables · Slicers · KPI Dashboard</div>
+      </div>
+      <span class="highlight-badge amber" style="margin-left:auto;margin-bottom:0;">Advanced Spreadsheet · KPI Dashboard</span>
+    </div>
+    <p style="font-size:0.88rem;opacity:0.8;margin-bottom:14px;">
+      Full data analyst capstone: compared Standard vs. Fly Ash concrete mixes across compressive strength and cost metrics. Built an interactive Excel dashboard with slicers, KPIs, and conditional formatting — revealing a 10.4% strength advantage and 5.2% cost savings with Fly Ash mix.
+    </p>
+    <ul class="feature-list">
+      <li>Multi-sheet workbook: raw data, cleaned data, analysis, dashboard</li>
+      <li>Pivot tables with slicers for interactive filtering by mix type and curing age</li>
+      <li>KPI cards: average strength, cost delta, and efficiency ratio</li>
+      <li>Conditional formatting heat map on strength results</li>
+      <li>10.4% compressive strength advantage quantified across 28-day cure period</li>
+    </ul>
+    <div class="tech-pills">
+      <span class="pill">Excel Pivot Tables</span><span class="pill">Slicers</span><span class="pill">KPI Dashboard</span><span class="pill">Conditional Formatting</span><span class="pill">AVERAGEIF</span><span class="pill">Charts</span>
+    </div>
+    <div class="card-links">
+      <a href="https://github.com/MSMITH71910/data-analyst-portfolio" target="_blank" rel="noopener" class="card-gh-link">↳ View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CASE STUDIES -->
+<section id="case-studies" class="reveal">
+  <span class="eyebrow">04 — case studies</span>
+  <h2>Case Studies</h2>
+  <p class="section-sub">A deeper look at the problem, process, and measurable outcome for two significant projects.</p>
+
+  <!-- CASE STUDY 1 -->
+  <div class="card" style="margin-bottom:24px;">
+    <div style="margin-bottom:20px;">
+      <span style="font-size:1.6rem;">🏪</span>
+      <h3 style="color:var(--heading);font-size:1.15rem;margin-top:8px;margin-bottom:4px;">Small Business Inventory Overhaul</h3>
+      <div style="font-family:var(--mono);font-size:0.78rem;color:var(--accent);">500+ records · Excel · Data Cleaning + Automation</div>
+    </div>
+    <div class="case-study-grid">
+      <div class="cs-step">
+        <div class="cs-label">THE CHALLENGE</div>
+        <h4>Chaotic Product Records</h4>
+        <p>A local retailer had 500+ SKUs split across 3 separate spreadsheets, with inconsistent naming conventions, duplicate entries, missing cost data, and no reorder alert system. Staff were manually checking stock levels daily — taking 45+ minutes every morning.</p>
+      </div>
+      <div class="cs-step">
+        <div class="cs-label">MY ACTION</div>
+        <h4>Consolidate, Clean, Automate</h4>
+        <p>Merged all three sheets into one master workbook. Used Excel's <strong>Remove Duplicates</strong> tool and <strong>COUNTIF()</strong> formulas to identify 87 duplicate SKUs. Applied <strong>VLOOKUP()</strong> to auto-populate missing cost data from a supplier price list. Built <strong>IF()</strong>-based reorder alerts with color-coded conditional formatting. Created a pivot table summary dashboard with slicers for category and supplier filtering.</p>
+      </div>
+      <div class="cs-step">
+        <div class="cs-label">THE RESULT</div>
+        <h4>Measurable Impact</h4>
+        <span class="cs-result-num">87</span>
+        <p style="margin-bottom:12px;">duplicate SKUs removed, eliminating over-ordering errors.</p>
+        <span class="cs-result-num">40 min</span>
+        <p style="margin-bottom:12px;">saved per day — daily stock check reduced from 45 min to under 5 min.</p>
+        <span class="cs-result-num">99.8%</span>
+        <p>data accuracy confirmed after final QA pass across all 500+ records.</p>
+      </div>
+    </div>
+    <div class="tech-pills" style="margin-top:16px;margin-bottom:0;">
+      <span class="pill">Excel VLOOKUP</span><span class="pill">COUNTIF</span><span class="pill">IF/IFS</span><span class="pill">Remove Duplicates</span><span class="pill">Pivot Tables</span><span class="pill">Conditional Formatting</span>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 2 -->
+  <div class="card">
+    <div style="margin-bottom:20px;">
+      <span style="font-size:1.6rem;">🏠</span>
+      <h3 style="color:var(--heading);font-size:1.15rem;margin-top:8px;margin-bottom:4px;">Real Estate Listing Database Migration</h3>
+      <div style="font-family:var(--mono);font-size:0.78rem;color:var(--accent);">200 listings · PDF → Excel → Google Sheets · Shared Access</div>
+    </div>
+    <div class="case-study-grid">
+      <div class="cs-step">
+        <div class="cs-label">THE CHALLENGE</div>
+        <h4>200 PDFs, Zero Structure</h4>
+        <p>A real estate agent had 200 property listing PDFs accumulated over two years — each formatted differently by different MLS systems. There was no searchable database. Finding comparable properties for pricing required manually opening 10–20 PDFs per search.</p>
+      </div>
+      <div class="cs-step">
+        <div class="cs-label">MY ACTION</div>
+        <h4>Extract, Standardize, Migrate</h4>
+        <p>Created a standardized 12-column schema (address, city, state, ZIP, beds, baths, sqft, lot size, list price, sale price, list date, days on market). Manually transcribed all 200 listings, normalizing every address format, date format, and measurement unit. Migrated the final workbook to Google Sheets with shared access, frozen headers, data validation drop-downs, and a filter view for each agent.</p>
+      </div>
+      <div class="cs-step">
+        <div class="cs-label">THE RESULT</div>
+        <h4>Searchable in Seconds</h4>
+        <span class="cs-result-num">200</span>
+        <p style="margin-bottom:12px;">listings fully structured and searchable in one shared Google Sheet.</p>
+        <span class="cs-result-num">&lt; 30 sec</span>
+        <p style="margin-bottom:12px;">to find any comparable property — down from 10–15 minutes of manual PDF searching.</p>
+        <span class="cs-result-num">100%</span>
+        <p>of records passed QA review with zero address or price transcription errors.</p>
+      </div>
+    </div>
+    <div class="tech-pills" style="margin-top:16px;margin-bottom:0;">
+      <span class="pill">Google Sheets</span><span class="pill">Data Validation</span><span class="pill">Filter Views</span><span class="pill">Adobe Acrobat</span><span class="pill">Shared Access</span><span class="pill">Schema Design</span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+  <span class="eyebrow">05 — skills &amp; tools</span>
+  <h2>Skills &amp; Proficiency</h2>
+
+  <!-- TYPING SPEED ROW -->
+  <div class="grid-3" style="margin-bottom:40px;">
+    <div class="typing-card">
+      <span class="typing-num">70+</span>
+      <div class="typing-sub">Words Per Minute</div>
+      <span class="typing-acc">99.9%</span>
+      <div class="typing-sub">Accuracy</div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+      <h3 style="color:var(--heading);font-size:1rem;margin-bottom:14px;">Attention to Detail</h3>
+      <ul class="feature-list">
+        <li>Double-verification on all numeric fields</li>
+        <li>Cross-referencing source documents before submission</li>
+        <li>QA checklist applied to every dataset</li>
+        <li>Error rate tracked and reported per project</li>
+      </ul>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+      <h3 style="color:var(--heading);font-size:1rem;margin-bottom:14px;">Communication &amp; Delivery</h3>
+      <ul class="feature-list">
+        <li>Clear progress updates at project milestones</li>
+        <li>Deadline-driven — always on time</li>
+        <li>Available for revisions within 24 hours</li>
+        <li>Confidentiality maintained on all client data</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skills-col">
+      <h3>Software &amp; Tools</h3>
+      <div class="skills-pills">
+        <span class="skill-pill">Microsoft Excel</span>
+        <span class="skill-pill">Google Sheets</span>
+        <span class="skill-pill">Microsoft Word</span>
+        <span class="skill-pill">Google Docs</span>
+        <span class="skill-pill">Adobe Acrobat</span>
+        <span class="skill-pill">Airtable</span>
+        <span class="skill-pill">Notion</span>
+        <span class="skill-pill">Trello</span>
+      </div>
+    </div>
+    <div class="skills-col">
+      <h3>Excel / Sheets Functions</h3>
+      <div class="skills-pills">
+        <span class="skill-pill">VLOOKUP / XLOOKUP</span>
+        <span class="skill-pill">INDEX / MATCH</span>
+        <span class="skill-pill">SUMIF / COUNTIF</span>
+        <span class="skill-pill">IF / IFS / IFERROR</span>
+        <span class="skill-pill">Pivot Tables</span>
+        <span class="skill-pill">Data Validation</span>
+        <span class="skill-pill">Conditional Formatting</span>
+        <span class="skill-pill">Power Query</span>
+      </div>
+    </div>
+    <div class="skills-col" style="margin-top:24px;">
+      <h3>Data Entry Specialties</h3>
+      <div class="skills-pills">
+        <span class="skill-pill">Data Cleaning</span>
+        <span class="skill-pill">Deduplication</span>
+        <span class="skill-pill">PDF → Excel/Sheets</span>
+        <span class="skill-pill">Format Normalization</span>
+        <span class="skill-pill">Database Entry</span>
+        <span class="skill-pill">CRM Data Entry</span>
+        <span class="skill-pill">Transcription</span>
+        <span class="skill-pill">QA &amp; Verification</span>
+      </div>
+    </div>
+    <div class="skills-col" style="margin-top:24px;">
+      <h3>Soft Skills</h3>
+      <div class="skills-pills">
+        <span class="skill-pill">Attention to Detail</span>
+        <span class="skill-pill">Time Management</span>
+        <span class="skill-pill">Reliability</span>
+        <span class="skill-pill">Confidentiality</span>
+        <span class="skill-pill">Communication</span>
+        <span class="skill-pill">Self-Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact" class="reveal contact-section">
+  <span class="eyebrow">06 — contact</span>
+  <h2>Ready to Hire?</h2>
+  <p class="section-sub">I'm available for freelance data entry projects, remote positions, and contract work. Let's talk.</p>
+  <div class="contact-buttons">
+    <a href="mailto:msmith@smithdevlabs.com" class="btn btn-primary">msmith@smithdevlabs.com</a>
+    <a href="https://github.com/MSMITH71910" target="_blank" rel="noopener" class="btn btn-secondary">github.com/MSMITH71910</a>
+    <a href="https://www.linkedin.com/in/michael-smith-2b38b260" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn Profile</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Michael R. Smith — Data Entry &amp; Spreadsheet Portfolio · Built with vanilla HTML/CSS/JS
+</footer>
+
+<script>
+(function () {
+  var hamburger = document.getElementById('hamburger');
+  var menu = document.getElementById('nav-menu');
+  hamburger.addEventListener('click', function () { menu.classList.toggle('open'); });
+
+  var navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () { menu.classList.remove('open'); });
+  });
+
+  var sections = [];
+  navLinks.forEach(function (link) {
+    var href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      var sec = document.querySelector(href);
+      if (sec) sections.push({ link: link, sec: sec });
+    }
+  });
+
+  function onScroll() {
+    var scrollPos = window.scrollY + 110;
+    var current = null;
+    sections.forEach(function (item) {
+      if (item.sec.offsetTop <= scrollPos) current = item;
+    });
+    navLinks.forEach(function (l) { l.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(function (el) { observer.observe(el); });
+})();
+</script>
+
+</body>
+</html>
